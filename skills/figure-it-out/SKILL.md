@@ -46,7 +46,7 @@ Apply the **sequence-verifiable-units** principle skill, verifying each unit bef
 
 ## Phase D: Keep the audit trail
 
-Log the run via the **show-me-your-work** skill. figure-it-out's work is usually ambitious enough to commit the trail so the reviewer can read it in the PR. The trail plus the diff is what lets the human come back and trust the work.
+Log the run via the **show-me-your-work** skill. Keep the trail local by default. Commit it only when the work needs a durable audit record. Tool and dependency updates do not justify committed agent plans, decision logs, verification reports, or review transcripts unless the user explicitly requests them. Put their verification evidence in the PR description, even when the update requires multiple phases or independent review.
 
 ## Phase E: Verify and hand back
 

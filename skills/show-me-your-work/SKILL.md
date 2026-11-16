@@ -47,7 +47,7 @@ A run is one agent conversation, including its later turns and any summary of it
 
 By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
 
-Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
+Commit it only when the work needs a durable audit record. For tool and dependency updates, keep agent plans, decision logs, verification reports, and review transcripts out of the repository unless the user explicitly requests a committed record. Put verification evidence in the PR description. Multiple phases, many tests, or independent reviews do not override this rule.
 
 ## Rules
 
