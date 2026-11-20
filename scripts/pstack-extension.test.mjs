@@ -3,6 +3,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after, before } from "node:test";
+import { CONTEXT_MODES, EXECUTION_ROLES, MODEL_ROLES } from "../extensions/pstack-router/core.ts";
 import pstackRouter from "../extensions/pstack-router/index.ts";
 
 // Always exercise fixture configs, not the operator's exported config override.
@@ -157,6 +158,22 @@ function rpcRequest(requests, method) {
 function spawnRequest(requests) {
   return rpcRequest(requests, "spawn");
 }
+
+test("launch and panel expose typed string enum parameters without requiring context", () => {
+  const { tools } = createHost();
+  for (const name of ["pstack_launch", "pstack_panel"]) {
+    const { properties, required } = JSON.parse(JSON.stringify(tools.get(name).parameters));
+    for (const [key, choices] of Object.entries({
+      modelRole: MODEL_ROLES,
+      executionRole: EXECUTION_ROLES,
+      context: CONTEXT_MODES,
+    })) {
+      assert.equal(properties[key].type, "string", `${name}.${key}`);
+      assert.deepEqual(properties[key].enum, choices, `${name}.${key}`);
+      assert.equal(required.includes(key), key !== "context", `${name}.${key}`);
+    }
+  }
+});
 
 test("MCP evidence is opt-in and cannot be requested for a writer", async (t) => {
   const cwd = await projectWithConfig("why investigators: openai-codex/gpt-5.6-sol:high\n");

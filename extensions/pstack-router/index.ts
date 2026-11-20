@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
-import { StringEnum } from "@earendil-works/pi-ai";
 import {
   defineTool,
   type ExtensionAPI,
@@ -809,12 +808,12 @@ export default function pstackRouter(pi: ExtensionAPI): void {
     label: "Pstack Launch",
     description: "Resolve one pstack model role, map one execution role to a Pi agent, and launch the child through pi-subagents.",
     parameters: Type.Object({
-      modelRole: StringEnum(MODEL_ROLES, { description: "The model-selection role from the pstack configuration." }),
-      executionRole: StringEnum(EXECUTION_ROLES, { description: "The behavior role that maps to a Pi execution agent." }),
+      modelRole: Type.Enum(MODEL_ROLES, { type: "string", description: "The model-selection role from the pstack configuration." }),
+      executionRole: Type.Enum(EXECUTION_ROLES, { type: "string", description: "The behavior role that maps to a Pi execution agent." }),
       mcp: Type.Optional(Type.Boolean({ description: "For researcher tasks requiring a loaded MCP adapter; otherwise use web evidence tools." })),
       task: Type.String({ minLength: 1, description: "The complete task for the child." }),
       modelNumber: Type.Optional(Type.Integer({ minimum: 1, description: "The one-based choice number for a panel model role." })),
-      context: Type.Optional(StringEnum(CONTEXT_MODES, { description: "The child context mode. The execution role selects the default." })),
+      context: Type.Optional(Type.Enum(CONTEXT_MODES, { type: "string", description: "The child context mode. The execution role selects the default." })),
       worktree: Type.Optional(Type.Boolean({ description: "Use one managed worktree for this child." })),
       cwd: Type.Optional(Type.String({ minLength: 1, description: "The target project directory. The current directory is the default." })),
       timeoutSeconds: Type.Optional(Type.Integer({ minimum: 1, maximum: 86_400, description: "The child timeout in seconds." })),
@@ -860,12 +859,12 @@ export default function pstackRouter(pi: ExtensionAPI): void {
     label: "Pstack Panel",
     description: "Resolve a pstack panel role and launch every configured model through one pi-subagents workflow.",
     parameters: Type.Object({
-      modelRole: StringEnum(MODEL_ROLES, { description: "The panel model role from the pstack configuration." }),
-      executionRole: StringEnum(EXECUTION_ROLES, { description: "The shared behavior role for all panel children." }),
+      modelRole: Type.Enum(MODEL_ROLES, { type: "string", description: "The panel model role from the pstack configuration." }),
+      executionRole: Type.Enum(EXECUTION_ROLES, { type: "string", description: "The shared behavior role for all panel children." }),
       mcp: Type.Optional(Type.Boolean({ description: "Use the MCP evidence profile for researcher tasks; requires a loaded MCP adapter." })),
       tasks: Type.Array(Type.String({ minLength: 1 }), { minItems: 1, maxItems: 64, description: "One complete task for each configured model, in configuration order." }),
       worktree: Type.Optional(Type.Boolean({ description: "Allocate a separate managed worktree per child. Required for writer and researcher panels." })),
-      context: Type.Optional(StringEnum(CONTEXT_MODES, { description: "The child context mode. The execution role selects the default." })),
+      context: Type.Optional(Type.Enum(CONTEXT_MODES, { type: "string", description: "The child context mode. The execution role selects the default." })),
       cwd: Type.Optional(Type.String({ minLength: 1, description: "The target project directory. The current directory is the default." })),
       timeoutSeconds: Type.Optional(Type.Integer({ minimum: 1, maximum: 86_400, description: "The workflow timeout in seconds." })),
     }, { additionalProperties: false }),
