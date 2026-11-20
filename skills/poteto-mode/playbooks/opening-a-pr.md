@@ -1,36 +1,11 @@
 ### Opening a PR
 
-Invoked at the end of every other playbook.
+Open a PR only when authorized. Work from a clean worktree off trunk; give each concurrent writer its own worktree and branch. Keep unrelated work out and organize the authorized change into small, landable commits. Apply [unslop](../../unslop/SKILL.md) before commit and [no-comments](../../no-comments/SKILL.md) before review.
 
-**Worktree.** Work from a git worktree off main. Bind or isolate delegated sessions through the active adapter. Concurrent writers each get a distinct branch and worktree. Work on one branch is serialized. Refresh a clean worktree from the exact remote branch only between sequential sessions. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.
+Use a `type(scope): subject` title. Apply [technical-writing](../../technical-writing/SKILL.md) to the body: a one-minute briefing under 40 lines, with `## Why`, `## What changed`, `## Scope`, `## Tradeoffs`, `## Blast Radius`, and `## Verification` in that order. Drop empty sections. Link evidence and give one primary number with units for a performance change.
 
-**Commits.** Commit liberally. Rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit. New commit when separable. Commit bodies do not restate the subject.
+Choose one forge for the run: `gh` by default, or `origin pr` if Origin's CLI resolves the repo. Do not require Graphite. Use the built-in PR tool for create/edit/retarget/ready when present and the chosen forge for other operations. Open ready: `draft: false` with the tool, `--status open` with Origin, or omit `--draft` with `gh`. Confirm the result before reporting it.
 
-**PRs.** Apply the **unslop** skill to the diff before commit. Run `/no-comments` before review. Write every PR title, PR description, and commit body with `/technical-writing`, then apply `/unslop`. Apply every technical-writing layer except Diátaxis. Use one word for each action, keep articles, and avoid `-ing` when a plain verb works.
+Target trunk for independent work. For a genuine dependency, branch from the parent's exact tip and target that PR's branch. Retarget only the next child to trunk after its parent lands, per [Shipping](shipping.md); recheck patch-id, mergeability, and CI.
 
-**Titles.** Use Conventional Commits in the form `type(scope): subject`. Use `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf` as the type. Use the changed area, such as `pstack` or `poteto-mode`, as the scope. Keep the subject short and imperative. Name a real symbol when one carries the change. For example, `fix(pstack): retarget opening-a-pr babysit trigger`. Do not add a trailing period.
-
-**Descriptions.** The PR body is a briefing, not the lab notebook. A reviewer who has the diff should learn why the change exists, what it leaves out, what it could break, and how you proved it works, in under a minute. Write short, simple sentences with few identifiers. Do not write walls of text. The squash commit body is the PR body. If the body would make the squash commit longer than about 40 lines, cut the body.
-
-Put each section under a `##` heading, not a bold lead-in, so the sections stand apart. Use these sections in order. Drop a section when it has nothing to say.
-
-- `## Why` gives the problem and the approach in one to three short sentences. Do not list SHAs or rebase genealogy. Do not add a "based on main" preamble.
-- `## What changed` has one to three short bullets. Name a real symbol or path only when it carries the change. Name both sides of a rename or retarget.
-- `## Scope` always names what the PR covers and what it deliberately leaves out, for example a related follow-up or a known gap. Use one to three short items. Do not list symbols or paths, and do not write a file-by-file essay.
-- `## Tradeoffs` names only rejected alternatives that a reviewer would otherwise ask about. Skip this section when there was no real choice.
-- `## Blast Radius` gives one or two sentences on who or what the change touches and why that is safe or risky. If main is red, state the cost of leaving it red.
-- `## Verification` has one to three bullets. Each bullet names a real run path and its outcome. For a performance change, report one primary number with its unit in `before → after` form. Link the arena or swarm directory for the remaining evidence. Do not include sample-size methodology, swarm recitals, or metric tables.
-
-After these sections, attach videos or screenshots when they prove a claim. Do not paste full SHAs, swarm or arena lane recitals, lever-correction essays, file-by-file checklists, or "CLEAN" verdicts. Put these details in a linked artifact.
-
-**Forge.** Resolve the forge before the first PR operation and keep that choice for create, edit, view, watch, and merge. GitHub CLI (`gh`) is the default. If `command -v origin` succeeds and Origin can resolve the repository, prefer `origin pr ...`. If Origin is absent or cannot resolve the repository, stay on `gh` and record the fallback. Do not require Graphite (`gt`).
-
-**Built-in PR tool.** When the run provides a built-in PR tool, create, edit, retarget, and mark ready through it, never through a forge CLI. Its own instructions say how. A PR made with the CLI misses what the tool tracks, such as a description later runs can edit. Use the resolved forge for everything the tool does not cover, and for every PR operation when the run has no such tool.
-
-**Size and stacks.** Prefer five narrow PRs to one large PR. A stack is a base-branch chain. The root PR targets trunk. Each child branch rebases onto its parent's exact tip and its PR targets the parent branch. As each parent merges, move only its next child onto trunk per Shipping, rechecking patch-id, mergeability, and CI. Without a built-in PR tool, create a child with `origin pr create --status open --base <parent-branch>` or `gh pr create --base <parent-branch>` according to the resolved forge, and retarget an existing child with `origin pr edit <pr> --base <parent-branch>` or `gh pr edit <pr> --base <parent-branch>`. Branch from trunk only for independent work. Rebase on trunk before substantial stack work.
-
-**Readiness.** Open every PR ready, never as a draft. A built-in PR tool can default to draft, so set `draft: false` on every creation call through it. With Origin, pass `--status open`. With `gh`, omit `--draft`. If a PR still opens as a draft, mark it ready through the PR tool, or run `origin pr ready <number>` or `gh pr ready <number>` according to the resolved forge. Run `origin pr view <number>` or `gh pr view <number>` before you refer to PR status.
-
-**Babysit.** Opening a PR does not start a babysit. Post the URL and keep building. Finish the phase or stack first. Run a separate babysit pass only when the user asks for one after the whole stack exists. A babysit for each new PR stalls the build and spends checks on commits that later waves restart. Push back when feedback drifts from intent.
-
-Before authorizing delegated PR opening, the root runs **unslop** and **no-comments** and supplies the accepted frozen diff. Run **interrogate** when the task requires adversarial review, not automatically for every delegated PR opening. The root starts one canonical `mechanical` participant through the active adapter's **Bounded session** protocol. The opener performs only the authorized commit, push, and PR creation, returns the URL, and does not babysit. For Autopilot-full or Autopilot-stack, the program brief is authorization for the root to start Babysit after code-ready. The ordinary wait-until-the-whole-stack rule does not apply there; children still never start watchers or merge.
+The root reviews the frozen diff before authorizing a delegated opener. Use one bounded `mechanical` session for the authorized commit, push, and creation only. The opener returns the URL. Opening does not start Babysit; the operator must request it separately, except where the Autopilot program brief authorizes the root to start it at code-ready.

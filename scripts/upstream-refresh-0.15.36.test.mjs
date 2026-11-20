@@ -24,9 +24,6 @@ test("0.15.36 exposes every new skill and protects its host adaptations", async 
     assert.ok(help.includes(`../${name}/SKILL.md`), name);
     if (name !== "sharpen") assert.equal(isProtectedPath(path), true, path);
   }
-  const manifest = JSON.parse(await load("package.json"));
-  assert.equal(manifest.version, "0.15.36-pi.1");
-  assert.equal(JSON.parse(await load("package-lock.json")).version, manifest.version);
 });
 
 test("packed refresh ships new skills and executable launchers without nested dependencies", () => {
@@ -73,7 +70,7 @@ test("orchestration no longer ships or calls retired bookkeeping machinery", asy
   assert.match(workflow, /`pstack_status`/);
   assert.match(workflow, /Stop and reconcile an old writer/);
   const scripts = JSON.parse(await load("skills/poteto-mode/scripts/package.json"));
-  assert.equal(scripts.scripts.test, "bun test watch-pr check-plan.test.ts");
+  assert.equal(scripts.scripts.test, "bun test watch-pr");
 });
 
 test("autopilots preserve root landing gates and scale repeated verification", async () => {

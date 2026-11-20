@@ -15,13 +15,13 @@ This README focuses on the Pi adaptation.
 
 ## Pi adaptations
 
-- **Refreshed original Cursor pstack to 0.15.36**, while preserving Pi and
-  portable-host adaptations. Adds `sharpen`, formal-verification creation and
-  maintenance, the TLA+ `statechart` compiler, and `ketchup-video`. Interrogate
-  now verifies executable repros in isolated worktrees. Orchestrate uses host
-  tools instead of its retired bookkeeping scripts; Autopilot-stack stacks only
-  dependent PRs. Includes watcher and plan-checker fixes. Existing model policy
-  and root-owned approval and merge gates stay unchanged.
+- **Refreshed original Cursor pstack to 0.15.46.** Architect, How, Why, and
+  Reflect are self-contained, and multi-PR planning uses one evidence checklist
+  instead of the retired plan-checker CLI. Poteto-mode gives workers a shared
+  brief without granting nested delegation or merge authority. Statechart
+  handles TLC's Windows line endings and supports native Windows through Node.
+  This fork keeps its configured model policy, the Orchestrate playbook, and
+  root-owned approval and merge gates rather than adopting Cursor defaults.
 - **Integrated and extended Gabriel Aguiar's deterministic Pi routing.** The router resolves configured model roles, launches
   through `pi-subagents`, and records requested versus observed routes in a
   validated session ledger. Adds `pstack_launch`, `pstack_panel`,
@@ -76,7 +76,7 @@ npm run typecheck
 npm run test:sync
 npm run test:pi
 
-# Bundled watcher and plan checker
+# Bundled PR watcher
 bun install --cwd skills/poteto-mode/scripts --frozen-lockfile
 bun run --cwd skills/poteto-mode/scripts test
 
@@ -91,9 +91,9 @@ to select a different launcher. For custom wrappers, set `PI_PACKAGE_DIR` to the
 installed `@earendil-works/pi-coding-agent` package directory for tests and
 TypeScript checks (and `PI_BIN` for the registration probe).
 
-Live statechart model-checking tests additionally require Java 11+ and a TLC
-1.7.4 jar selected with `JAVA` and `TLA2TOOLS`; without them those tests are
-skipped. The statechart launcher can install its pinned tools with mise when
+To run the full live statechart test suite, set `JAVA` to a JDK's `java`
+launcher (Java 11+) and `TLA2TOOLS` to the TLC 1.7.4 jar. Without TLC the live
+tests are skipped. The statechart launcher can install its pinned tools with mise when
 permitted. SVG rendering uses Pele separately, outside the repository. Video
 catch-up requires available rendering and frame-inspection tools.
 

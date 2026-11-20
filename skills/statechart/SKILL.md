@@ -18,9 +18,13 @@ Work in a scratch folder outside the repo. Write a TLA+ spec and its config. The
 <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript.
+The `scripts/statechart` launcher selects a TypeScript runtime on POSIX. On native Windows, use Node 22.19+ directly:
 
-The first run installs TLC and Java with mise and needs the network.
+```powershell
+node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
+```
+
+Use the actual installed skill path. If `JAVA` and `TLA2TOOLS` are not supplied, the first run can install the pinned tools through mise when available and permitted. Report missing Java, TLC, mise, or network access instead of assuming installation succeeded.
 
 ## Write the spec
 

@@ -98,7 +98,7 @@ Close calls: how explains behavior, why investigates motivation, and teach combi
 
 Playbooks are step lists, not slash commands. Under poteto-mode, "babysit this PR" runs Babysit and stops at merge-ready unless landing was authorized. "Land the stack" runs Shipping. "Take over this branch" runs Session pickup. "Pause safely" runs Pause safely. "Full autopilot on this queue" runs Autopilot-full; "autopilot, don't merge" or "stack them, don't ship" runs Autopilot-stack, which stacks only dependent PRs and leaves every merge to the operator. "Run the eval playbook" runs Eval.
 
-For phased plans, [Multi-phase plan](../poteto-mode/playbooks/multi-phase-plan.md) writes the plan without implementing. Prototype settles an empirical design fork. The [poteto-mode index](../poteto-mode/SKILL.md) owns the full list. There is no bundled orchestrate slash skill.
+For phased plans, [Multi-phase plan](../poteto-mode/playbooks/multi-phase-plan.md) writes one evidence checklist and stops for explicit authorization before implementation. Prototype settles an empirical design fork. The [poteto-mode index](../poteto-mode/SKILL.md) owns the full list. There is no bundled orchestrate slash skill.
 
 ## Fix a run
 
