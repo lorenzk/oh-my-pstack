@@ -61,6 +61,7 @@ The default is poteto-mode. Name another skill directly when the user asks for a
 | Rigorous non-trivial work | [poteto-mode](../poteto-mode/SKILL.md) |
 | Check the agent understood the goal before it starts | [in-your-own-words](../in-your-own-words/SKILL.md) |
 | Rewrite a prompt deeper, not bigger, without doing its task | [sharpen](../sharpen/SKILL.md) |
+| Find the expert terms for an idea, check real examples, and rewrite the description | [reframe](../reframe/SKILL.md) |
 | How code works or where a change belongs | [how](../how/SKILL.md) |
 | Why the code took its shape | [why](../why/SKILL.md) |
 | A plain explanation of a subsystem or change | [teach](../teach/SKILL.md) |

@@ -35,6 +35,16 @@ test("new portable adaptations remain protected and model defaults are normalize
   assert.equal(normalizeContent("grok-4.7-xhigh-fast / claude-opus-5-5-max"), "host-configured role/model / host-configured role/model");
 });
 
+test("Reframe is explicit-only and discoverable in Pi help", async () => {
+  const skill = await load("skills/reframe/SKILL.md");
+  assert.match(skill, /^name: reframe$/m);
+  assert.match(skill, /^disable-model-invocation: true$/m);
+  const help = await load("skills/poteto-help/SKILL.md");
+  assert.ok(help.includes("[reframe](../reframe/SKILL.md)"));
+  const readme = await load("README.md");
+  assert.ok(readme.includes("[`/skill:reframe`](skills/reframe/SKILL.md)"));
+});
+
 test("refreshed workflows keep Pi gates, fresh owners, and benchmark evidence", async () => {
   const mode = await load("skills/poteto-mode/SKILL.md");
   assert.match(mode, /fresh session for new work, fix rounds, retries, follow-ups/);

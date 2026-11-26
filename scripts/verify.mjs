@@ -32,6 +32,7 @@ const requiredSkills = new Set([
   "pstack-pi",
   "recall",
   "reflect",
+  "reframe",
   "setup-pstack",
   "show-me-your-work",
   "swarm",

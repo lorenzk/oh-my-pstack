@@ -15,8 +15,11 @@ This README focuses on the Pi adaptation.
 
 ## Pi adaptations
 
-- **Refreshed original Cursor pstack to 0.15.46.** Architect, How, Why, and
-  Reflect are self-contained, and multi-PR planning uses one evidence checklist
+- **Refreshed original Cursor pstack to 0.15.48.** Use
+  [`/skill:reframe`](skills/reframe/SKILL.md) to find the expert terms for a
+  vague idea, verify examples, and rewrite the description.
+- **Shorter workflows:** Architect, How, Why, and Reflect are self-contained,
+  and multi-PR planning uses one evidence checklist
   instead of the retired plan-checker CLI. Poteto-mode gives workers a shared
   brief without granting nested delegation or merge authority. Statechart
   handles TLC's Windows line endings and supports native Windows through Node.
