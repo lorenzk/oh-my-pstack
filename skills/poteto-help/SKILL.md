@@ -64,7 +64,6 @@ The default is poteto-mode. Name another skill directly when the user asks for a
 | Find the expert terms for an idea, check real examples, and rewrite the description | [reframe](../reframe/SKILL.md) |
 | How code works or where a change belongs | [how](../how/SKILL.md) |
 | Why the code took its shape | [why](../why/SKILL.md) |
-| A plain explanation of a subsystem or change | [teach](../teach/SKILL.md) |
 | Recent context from the user's own work | [recall](../recall/SKILL.md) |
 | Catch up on changes in this chat and every pending decision | [ketchup](../ketchup/SKILL.md) |
 | A subtitled video catch-up, when rendering is available | [ketchup-video](../ketchup-video/SKILL.md) |
@@ -73,7 +72,6 @@ The default is poteto-mode. Name another skill directly when the user asks for a
 | Several attempts at one brief, then base selection | [arena](../arena/SKILL.md) |
 | Parallel slices or a worker race | [swarm](../swarm/SKILL.md) |
 | Adversarial review with rerun, executable repros | [interrogate](../interrogate/SKILL.md) |
-| Cheap test-first bug fixing | [tdd](../tdd/SKILL.md) |
 | TypeScript rules | [typescript-best-practices](../typescript-best-practices/SKILL.md) |
 | Independent comment review | [no-comments](../no-comments/SKILL.md) |
 | Clean prose | [unslop](../unslop/SKILL.md), [technical-writing](../technical-writing/SKILL.md) |
@@ -93,7 +91,7 @@ The default is poteto-mode. Name another skill directly when the user asks for a
 
 Read frontmatter for installed skills not listed here. Principles are `principle-*` leaf skills indexed by poteto-mode. They steer decisions, not model selection.
 
-Close calls: how explains behavior, why investigates motivation, and teach combines them. Arena selects and grafts candidates; swarm aggregates slices or a race. Architect normally implements after design; "with checkpoint" asks it to stop for design review. Recall rebuilds recent context; ketchup covers this chat since the user's last message; Session pickup resumes one specific effort. Figure-it-out designs one run; Orchestrate drives a multi-day program.
+Close calls: how explains behavior, and why investigates motivation. Arena selects and grafts candidates; swarm aggregates slices or a race. Architect normally implements after design; "with checkpoint" asks it to stop for design review. Recall rebuilds recent context; ketchup covers this chat since the user's last message; Session pickup resumes one specific effort. Figure-it-out designs one run; Orchestrate drives a multi-day program.
 
 ## Playbooks
 

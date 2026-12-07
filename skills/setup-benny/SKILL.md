@@ -38,7 +38,6 @@ Start a fresh agent rooted in the target repository and verify that these siblin
 
 - `how`
 - `why`
-- `tdd`
 - `unslop`
 - `principle-separate-before-serializing-shared-state`
 - `principle-minimize-reader-load`

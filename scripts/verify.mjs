@@ -36,8 +36,6 @@ const requiredSkills = new Set([
   "setup-pstack",
   "show-me-your-work",
   "swarm",
-  "tdd",
-  "teach",
   "technical-writing",
   "typescript-best-practices",
   "unslop",

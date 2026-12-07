@@ -10,14 +10,14 @@ Swap in the real paths, skills, and done checks. Informal wording works. Pi uses
 - `/skill:poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /skill:how to understand <subsystem>. then use /skill:why to find out why it broke recently.`
 - `/skill:recall my work on <topic> from last week, then read <issue>.`
-- `/skill:teach me why you implemented it this way and not <other way>. what did you trade off?`
+- `explain why you implemented it this way and not <other way>. what did you trade off?`
 - `/skill:poteto-mode take over this branch. read the decision log, find what's done, and continue. don't redo finished work.`
 
 ## Build
 
 - Bug. `/skill:poteto-mode <symptom>. repro first, then fix and verify.`
 - Bug in an app. `/skill:poteto-mode repro this with /skill:verify-<app>. if it repros on main, fix it and show me a video as proof.`
-- Bug with a cheap test. `/skill:poteto-mode repro <bug> first. if there's a cheap test path, use /skill:tdd. then fix and rerun.`
+- Bug with a cheap test. `/skill:poteto-mode repro <bug> first. if there's a cheap test path, write a failing test first. then fix and rerun.`
 - Feature. `/skill:poteto-mode add <behavior>. <current output> stays byte-identical. verify both.`
 - Refactor. `/skill:poteto-mode move <code> into one module, zero behavior change. record the current output first and prove it's unchanged after.`
 - Perf. `/skill:poteto-mode <operation> takes <time> on <fixture>. trace it, fix the measured cause, show me before and after.`
@@ -26,7 +26,7 @@ Swap in the real paths, skills, and done checks. Informal wording works. Pi uses
 
 - `/skill:poteto-mode prototype a few options for <feature>. take screenshots or videos for me to compare.`
 - `/skill:poteto-mode we need <feature>. use /skill:architect first, and answer open questions with prototypes. let me review before proceeding.`
-- `/skill:poteto-mode write a tutorial for how i would use <new package> first. then use /skill:teach to show why it beats the current one.`
+- `/skill:poteto-mode write a tutorial for how i would use <new package> first. then explain why it beats the current one.`
 - `ask /skill:arena for a second opinion on this thread and our approach.`
 - `/skill:poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.`
 - `/skill:poteto-mode plan the migration of <library> to <target>. small verifiable PRs. the result must match the original exactly, bugs included.`

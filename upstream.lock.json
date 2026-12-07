@@ -7,7 +7,9 @@
     "extensions/pstack-router/",
     "skills/poteto-mode/",
     "skills/pstack-pi/",
-    "skills/orchestrate-omp/"
+    "skills/orchestrate-omp/",
+    "skills/tdd/",
+    "skills/teach/"
   ],
   "protectedPaths": [
     "skills/architect/SKILL.md",
@@ -30,7 +32,6 @@
     "skills/setup-pstack/SKILL.md",
     "skills/show-me-your-work/SKILL.md",
     "skills/swarm/SKILL.md",
-    "skills/teach/SKILL.md",
     "skills/why/SKILL.md",
     "skills/why/references/synthesizer-prompt.md",
     "skills/principle-build-the-lever/SKILL.md",
