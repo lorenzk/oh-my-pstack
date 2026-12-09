@@ -45,6 +45,34 @@ test("Reframe is explicit-only and discoverable in Pi help", async () => {
   assert.ok(readme.includes("[`/skill:reframe`](skills/reframe/SKILL.md)"));
 });
 
+test("No-prose and Lean charts are discoverable without restoring retired skills", async () => {
+  const prose = await load("skills/no-prose/SKILL.md");
+  assert.match(prose, /^disable-model-invocation: true$/m);
+  assert.match(prose, /audit is read-only unless the operator authorizes edits/);
+  assert.match(prose, /keeping operational and policy guardrails/);
+  assert.equal(isProtectedPath("skills/no-prose/SKILL.md"), true);
+  const help = await load("skills/poteto-help/SKILL.md");
+  assert.ok(help.includes("[no-prose](../no-prose/SKILL.md)"));
+  assert.match(help, /Lean 4 proofs/);
+  const recipes = await load("skills/poteto-help/references/recipes.md");
+  assert.match(recipes, /\/skill:reframe/);
+  assert.match(recipes, /\/skill:no-prose/);
+  for (const name of ["teach", "tdd"]) {
+    assert.equal(isProtectedPath(`skills/${name}/SKILL.md`), true);
+    await assert.rejects(load(`skills/${name}/SKILL.md`), { code: "ENOENT" });
+  }
+});
+
+test("Eval preserves route validation while controlling variance and bias", async () => {
+  const evalPlan = await load("skills/poteto-mode/playbooks/eval.md");
+  assert.match(evalPlan, /unmodified control/);
+  assert.match(evalPlan, /two fresh replicates/);
+  assert.match(evalPlan, /swap A\/B order/);
+  assert.match(evalPlan, /intention-to-treat totals/);
+  assert.match(evalPlan, /configured model, reasoning, and fast choice/);
+  assert.match(evalPlan, /`pstack_status`/);
+});
+
 test("refreshed workflows keep Pi gates, fresh owners, and benchmark evidence", async () => {
   const mode = await load("skills/poteto-mode/SKILL.md");
   assert.match(mode, /fresh session for new work, fix rounds, retries, follow-ups/);

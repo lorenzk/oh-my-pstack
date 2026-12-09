@@ -34,6 +34,9 @@ test("packed refresh ships new skills and executable launchers without nested de
   const [packed] = JSON.parse(run.stdout);
   const files = new Map(packed.files.map(file => [file.path, file]));
   for (const name of newSkills) assert.ok(files.has(`skills/${name}/SKILL.md`), name);
+  for (const path of ["skills/no-prose/SKILL.md", "skills/statechart/scripts/lean/Extract.lean", "skills/statechart/scripts/test/lean-corpus/Clean/facts.json"]) {
+    assert.ok(files.has(path), path);
+  }
   assert.equal(files.get("skills/statechart/scripts/statechart").mode & 0o111, 0o111);
   assert.equal(files.get("skills/statechart/scripts/test/java.ts").mode & 0o111, 0o111);
   assert.ok(![...files.keys()].some(path => /(^|\/)(node_modules|vendor)(\/|$)/.test(path)));

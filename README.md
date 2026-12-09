@@ -15,7 +15,10 @@ This README focuses on the Pi adaptation.
 
 ## Pi adaptations
 
-- **Refreshed original Cursor pstack to 0.15.48.** Use
+- **Refreshed original Cursor pstack to 0.15.51.** Statechart now also
+  compiles Lean 4 proofs into lemma graphs, proof trees, and audit reports.
+  [`/skill:no-prose`](skills/no-prose/SKILL.md) audits agent-facing text and
+  uses controlled ablations to evaluate remaining rules. Use
   [`/skill:reframe`](skills/reframe/SKILL.md) to find the expert terms for a
   vague idea, verify examples, and rewrite the description.
 - **Shorter workflows:** Architect, How, Why, and Reflect are self-contained,
@@ -83,7 +86,7 @@ npm run test:pi
 bun install --cwd skills/poteto-mode/scripts --frozen-lockfile
 bun run --cwd skills/poteto-mode/scripts test
 
-# Statechart compiler and recorded TLC fixtures
+# Statechart compiler and recorded TLC and Lean fixtures
 npm install --prefix skills/statechart/scripts --ignore-scripts --no-package-lock
 npm run test:statechart
 npm run typecheck:statechart
@@ -94,9 +97,10 @@ to select a different launcher. For custom wrappers, set `PI_PACKAGE_DIR` to the
 installed `@earendil-works/pi-coding-agent` package directory for tests and
 TypeScript checks (and `PI_BIN` for the registration probe).
 
-To run the full live statechart test suite, set `JAVA` to a JDK's `java`
-launcher (Java 11+) and `TLA2TOOLS` to the TLC 1.7.4 jar. Without TLC the live
-tests are skipped. The statechart launcher can install its pinned tools with mise when
+For live TLA+ tests, set `JAVA` to a JDK's `java` launcher (Java 11+) and
+`TLA2TOOLS` to the TLC 1.7.4 jar. For live Lean tests, set `LEAN_SYSROOT` to a
+Lean v4.34.1 toolchain containing `bin/lean` and `bin/lake`. The corresponding
+live tests are skipped without those tools. The recorded fixtures need neither. The statechart launcher can install its pinned tools with mise when
 permitted. SVG rendering uses Pele separately, outside the repository. Video
 catch-up requires available rendering and frame-inspection tools.
 

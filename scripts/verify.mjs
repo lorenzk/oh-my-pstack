@@ -28,6 +28,7 @@ const requiredSkills = new Set([
   "maintain-verification-skill",
   "make-bot-ui",
   "no-comments",
+  "no-prose",
   "poteto-mode",
   "pstack-pi",
   "recall",

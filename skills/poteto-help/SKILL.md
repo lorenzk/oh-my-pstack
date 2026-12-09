@@ -78,7 +78,7 @@ The default is poteto-mode. Name another skill directly when the user asks for a
 | A simpler version of the last reply | [bro](../bro/SKILL.md) |
 | Scripted app verification | [create-verification-skill](../create-verification-skill/SKILL.md), [maintain-verification-skill](../maintain-verification-skill/SKILL.md) |
 | Create or maintain formal verification against named code | [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md), [maintain-formal-verification-skill](../maintain-formal-verification-skill/SKILL.md) |
-| Check a TLA+ model and show shortest bug paths | [statechart](../statechart/SKILL.md) |
+| Chart TLA+ models or Lean 4 proofs, showing bug paths or unproven gaps | [statechart](../statechart/SKILL.md) |
 | Vet a measured performance number | [benchmark-checklist](../benchmark-checklist/SKILL.md) |
 | A bespoke rigorous workflow | [figure-it-out](../figure-it-out/SKILL.md) |
 | An auditable decision trail | [show-me-your-work](../show-me-your-work/SKILL.md) |
@@ -87,6 +87,7 @@ The default is poteto-mode. Name another skill directly when the user asks for a
 | A personal workflow skill | [automate-me](../automate-me/SKILL.md) |
 | Lessons from completed work | [reflect](../reflect/SKILL.md) |
 | Enforce rules against repeated agent mistakes | [correct](../correct/SKILL.md) |
+| Audit existing agent-facing prose, encode rules as checks, and test what text earns its place | [no-prose](../no-prose/SKILL.md) |
 | A webhook-driven dashboard | [make-bot-ui](../make-bot-ui/SKILL.md) |
 
 Read frontmatter for installed skills not listed here. Principles are `principle-*` leaf skills indexed by poteto-mode. They steer decisions, not model selection.
