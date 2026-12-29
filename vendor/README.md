@@ -10,7 +10,7 @@ Recreate it from the repository root:
 ```bash
 git clone --filter=blob:none --sparse https://github.com/cursor/plugins.git vendor/cursor-plugins
 git -C vendor/cursor-plugins sparse-checkout set pstack
-git -C vendor/cursor-plugins checkout cdc384e8db8b16cd19717e2d12ed5597c10eaeeb
+git -C vendor/cursor-plugins checkout 21a2ea88a5d73022a8f8079f6a710399e343113b
 ```
 
 To inspect newer changes, fetch upstream, check out the desired revision, and
