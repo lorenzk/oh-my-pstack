@@ -100,7 +100,7 @@ For a Pi panel, call `pstack_panel`:
 }
 ```
 
-The returned run identifier belongs to `pi-subagents`. Return control for native async completion; do not poll or sleep. Use the `subagent` status action for inspection. Then call `pstack_status`. Accept the result only when success is true and both failure lists are empty.
+The returned run identifier belongs to `pi-subagents`. Return control for native async completion; do not poll or sleep. If native inspection is needed, use `subagent_status` with `id` set to the run identifier when that tool is available. Only if it is unavailable and the legacy `subagent` tool exposes a status action, use that action. Then call `pstack_status`. Accept the result only when success is true and both failure lists are empty.
 
 Writer and researcher panels require `worktree: true`, allocating a separate managed worktree per child. A branch name alone does not isolate filesystem writes. Read-only profiles can execute shell commands: these are behavioral contracts, not OS sandboxes.
 
