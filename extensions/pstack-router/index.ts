@@ -526,7 +526,8 @@ function formatLaunchText(launch: RouteLedgerLaunch): string {
     `Worktree: ${launch.worktree}`,
     "Resolved models:",
     ...choices,
-    "Return control for native async completion. Use subagent status with this run identifier for inspection; do not poll or sleep.",
+    "Return control for native async completion; do not poll or sleep.",
+    "If native inspection is needed, use subagent_status with id set to the run identifier when that tool is available. Only if it is unavailable and the legacy subagent tool exposes a status action, use that action.",
     "Then call pstack_status. Accept the child result only when success is true and both failure lists are empty.",
   ].join("\n");
 }

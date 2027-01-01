@@ -104,6 +104,13 @@ test("runtime keeps pstack model roles independent from execution roles", async 
   assert.doesNotMatch(adapter, /Do not put a `model` field/u);
 });
 
+test("Pi skill gates native status inspection on tool availability and retains route acceptance", async () => {
+  const skill = await load("skills/pstack-pi/SKILL.md");
+  assert.match(skill, /If native inspection is needed, use `subagent_status` with `id` set to the run identifier when that tool is available\./u);
+  assert.match(skill, /Only if it is unavailable and the legacy `subagent` tool exposes a status action, use that action\./u);
+  assert.match(skill, /Then call `pstack_status`\. Accept the result only when success is true and both failure lists are empty\./u);
+});
+
 test("every pstack model role uses the deterministic router in its owning workflow", async () => {
   for (const [role, path] of consumers) {
     const source = await load(path);

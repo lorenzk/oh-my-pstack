@@ -239,6 +239,14 @@ for (const defect of ["missing status", "extra child", "missing agent"]) {
   });
 }
 
+function assertStatusGuidance(result) {
+  const text = result.content[0].text;
+  assert.match(text, /If native inspection is needed, use subagent_status with id set to the run identifier when that tool is available\./u);
+  assert.match(text, /Only if it is unavailable and the legacy subagent tool exposes a status action, use that action\./u);
+  assert.match(text, /Then call pstack_status\. Accept the child result only when success is true and both failure lists are empty\./u);
+  assert.match(text, /do not poll or sleep/u);
+}
+
 test("pstack_launch resolves model, thinking, fast, agent, and route ledger", async (testContext) => {
   const cwd = await projectWithConfig("how explorer: openai-codex/gpt-5.6-luna:xhigh [fast]\n");
   testContext.after(() => rm(cwd, { recursive: true, force: true }));
@@ -264,6 +272,7 @@ test("pstack_launch resolves model, thinking, fast, agent, and route ledger", as
   assert.match(request.params.script, /EXECUTION ROLE\\nexplorer/u);
   assert.match(result.content[0].text, /Pstack model role: how explorer/u);
   assert.match(result.content[0].text, /Run: pstack-run-1/u);
+  assertStatusGuidance(result);
   assert.doesNotMatch(result.content[0].text, /Pi agent|pstack-runtime-read/u);
   assert.equal(host.entries[0].customType, "pstack-route");
   assert.equal(host.entries[0].data.choices[0].thinking, "xhigh");
@@ -320,6 +329,7 @@ test("pstack_followup continues a completed scalar owner with the same route", a
   assert.match(request.params.script, /Apply the accepted review findings\./u);
   assert.equal(result.details.runId, "owner-2");
   assert.equal(result.details.previousRunId, "owner-1");
+  assertStatusGuidance(result);
   assert.equal(result.details.modelRole, "feature");
   assert.equal(result.details.executionRole, "owner");
   assert.equal(result.details.worktree, true);
@@ -335,7 +345,7 @@ test("pstack_panel launches all configured models through one workflow", async (
   testContext.after(() => rm(cwd, { recursive: true, force: true }));
   const host = createHost("panel-1");
   const tool = host.tools.get("pstack_panel");
-  await tool.execute("call-2", {
+  const result = await tool.execute("call-2", {
     modelRole: "how critics",
     executionRole: "reviewer",
     tasks: ["Check the runtime flow.", "Check the architecture."],
@@ -351,6 +361,7 @@ test("pstack_panel launches all configured models through one workflow", async (
   assert.match(request.params.script, /openai-codex\/gpt-5\.6-sol:medium/u);
   assert.match(request.params.script, /anthropic\/claude-opus-5:xhigh/u);
   assert.equal(host.entries[0].data.choices.length, 2);
+  assertStatusGuidance(result);
 });
 
 test("panel completion correlates stable child keys rather than result order", async (t) => {
